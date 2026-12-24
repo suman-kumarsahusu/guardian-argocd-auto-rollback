@@ -30,7 +30,7 @@ while True:
                 # Use ONLY old deployment.yml - No v1 file needed
                 path = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\deployment-v2.yml"
                 t = open(path).read()
-                t = t.replace("demo-app:v2", "demo-app:v1")
+                t = t.replace("demo-app:v1", "demo-app:v2")
                 open(path, "w").write(t)
                 print("Changed v2 to v1 inside old deployment.yml")
                 run(r'git add .')
