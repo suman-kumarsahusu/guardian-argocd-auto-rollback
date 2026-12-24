@@ -33,7 +33,7 @@ while True:
                 live_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\deployment.yml"
                 shutil.copy(good_file, live_file)
                 print("Copied deployment-good.yml to k8s/deployment.yml")
-                run(r'git add ..')
+                run(r'git add .')
                 run(r'git commit -m "brain - auto rollback copy good file over bad"')
                 run(r'git push')
                 print("Rollback pushed! ArgoCD will sync in 30 sec.")
