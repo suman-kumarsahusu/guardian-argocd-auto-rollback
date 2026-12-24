@@ -28,7 +28,7 @@ while True:
             if BAD_COUNT >= 2:
                 print("ROLLBACK TRIGGERED! Reverting to v1...")
                 # Use ONLY old deployment.yml - No v1 file needed
-                path = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\deployment-v2.yml"
+                path = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\deployment.yml"
                 t = open(path).read()
                 t = t.replace("demo-app:v1", "demo-app:v2")
                 open(path, "w").write(t)
