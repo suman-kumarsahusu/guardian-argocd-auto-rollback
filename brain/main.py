@@ -29,7 +29,7 @@ while True:
             if BAD_COUNT >= 2:
                 print("ROLLBACK TRIGGERED! Copy GOOD file over BAD live file...")
                 # Old GOOD file -> New LIVE file, full file copy, no image version change
-                good_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\deployment-v2.yml"
+                good_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\deployment-v1.yml"
                 live_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\deployment.yml"
                 shutil.copy(good_file, live_file)
                 print("Copied deployment-good.yml to k8s/deployment.yml")
