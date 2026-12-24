@@ -1,6 +1,7 @@
 import time
 import subprocess
 import requests
+import shutil
 
 METRICS_URL = "http://localhost:8081/"
 THRESHOLD = 50
@@ -26,15 +27,14 @@ while True:
             BAD_COUNT += 1
             print(f"BAD detected! Count: {BAD_COUNT}/2")
             if BAD_COUNT >= 2:
-                print("ROLLBACK TRIGGERED! Reverting to v1...")
-                # Use ONLY old deployment.yml - No v1 file needed
-                path = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\deployment.yml"
-                t = open(path).read()
-                t = t.replace("demo-app:v1", "demo-app:v2")
-                open(path, "w").write(t)
-                print("Changed v2 to v1 inside old deployment.yml")
+                print("ROLLBACK TRIGGERED! Copy GOOD file over BAD live file...")
+                # Old GOOD file -> New LIVE file, full file copy, no image version change
+                good_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\deployment-v2.yml"
+                live_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\deployment.yml"
+                shutil.copy(good_file, live_file)
+                print("Copied deployment-good.yml to k8s/deployment.yml")
                 run(r'git add .')
-                run(r'git commit -m "brain - auto rollback to v1"')
+                run(r'git commit -m "brain - auto rollback copy good file over bad"')
                 run(r'git push')
                 print("Rollback pushed! ArgoCD will sync in 30 sec.")
                 break
