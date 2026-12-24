@@ -35,7 +35,7 @@ while True:
                 print("Copied deployment-good.yml to k8s/deployment.yml")
                 run(r'git add .')
                 run(r'git commit -m "brain - auto rollback copy good file over bad"')
-                run(r'git push')
+                run(r'git push origin main')
                 print("Rollback pushed! ArgoCD will sync in 30 sec.")
                 break
         else:
