@@ -1,6 +1,7 @@
 import time
 import subprocess
 import requests
+import shutil
 
 METRICS_URL = "http://localhost:8081/metrics"
 THRESHOLD = 50
@@ -24,7 +25,8 @@ while True:
             print(f"BAD detected! Count: {BAD_COUNT}/2")
             if BAD_COUNT >= 2:
                 print("ROLLBACK TRIGGERED! Reverting to v1 GOOD...")
-                run(r'Copy-Item demo-app\deployment-v1.yml demo-app\k8s\deployment.yml -Force')
+                shutil.copy(r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\deployment-v1.yml", r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\deployment.yml")
+                print("Copied v1 deployment over v2")
                 run(r'git add .')
                 run(r'git commit -m "brain - auto rollback to v1"')
                 run(r'git push')
