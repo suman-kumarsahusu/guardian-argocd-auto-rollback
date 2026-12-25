@@ -7,9 +7,9 @@ METRICS_URL = "http://localhost:8081/"
 THRESHOLD = 50
 BAD_COUNT = 0
 
-def (cmd):
+def run(cmd):
     print(f"> {cmd}")
-    subprocess.(cmd, shell=True, cwd=r"C:\Users\Suman Sahu\argocd-Project\guardin")
+    subprocess.run(cmd, shell=True, cwd=r"C:\Users\Suman Sahu\argocd-Project\guardin")
 
 print("Guardian Brain Started - Watching...")
 
@@ -36,7 +36,7 @@ while True:
                   f.write(content)
                 print("Fixed rollout.yml - Changed v2 -> v1")
                 run(r"git add demo-app/k8s/rollout.yml")
-                run(r"git commit -m 'brain - auto rollback rollout v2 to v1'")
+                run(r'git commit -m "brain - auto rollback rollout v2 to v1" ')
                 run(r"git push origin main")                
                 print("Rollback pushed! ArgoCD will sync in 30 sec.")
                 with open("brain/history.log", "a") as f:
