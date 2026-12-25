@@ -26,7 +26,7 @@ while True:
         if error > THRESHOLD:
             BAD_COUNT += 1
             print(f"BAD detected! Count: {BAD_COUNT}/2")
-            if BAD_COUNT >= 2:
+            if BAD_COUNT >= 1:
                 print("ROLLBACK TRIGGERED! Copy GOOD file over BAD live file...")
                 live_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\rollout.yml"
                 with open(live_file, "r") as f:
@@ -50,4 +50,4 @@ while True:
     except Exception as e:
         print(f"Cannot reach app - {e}")
 
-    time.sleep(10)
+    time.sleep(3)
