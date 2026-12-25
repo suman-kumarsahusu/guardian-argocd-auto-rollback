@@ -37,7 +37,11 @@ while True:
                 run(r'git commit -m "brain - auto rollback copy good file over bad"')
                 run(r'git push origin main')
                 print("Rollback pushed! ArgoCD will sync in 30 sec.")
-                break
+                print("Rollback pushed! ArgoCD will sync in 30 sec.")
+                with open("brain/history.log", "a") as f:
+                  f.write(f"Rollback Done - BAD v2 -> GOOD v1 - {time.ctime()}\n")
+                print("ALERT: Rollback Done!")
+                BAD_COUNT = 0
         else:
             BAD_COUNT = 0
             print("App is GOOD")
