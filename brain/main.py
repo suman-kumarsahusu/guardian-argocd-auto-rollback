@@ -7,9 +7,9 @@ METRICS_URL = "http://localhost:8081/"
 THRESHOLD = 50
 BAD_COUNT = 0
 
-def run(cmd):
+def (cmd):
     print(f"> {cmd}")
-    subprocess.run(cmd, shell=True, cwd=r"C:\Users\Suman Sahu\argocd-Project\guardin")
+    subprocess.(cmd, shell=True, cwd=r"C:\Users\Suman Sahu\argocd-Project\guardin")
 
 print("Guardian Brain Started - Watching...")
 
@@ -28,15 +28,16 @@ while True:
             print(f"BAD detected! Count: {BAD_COUNT}/2")
             if BAD_COUNT >= 2:
                 print("ROLLBACK TRIGGERED! Copy GOOD file over BAD live file...")
-                # Old GOOD file -> New LIVE file, full file copy, no image version change
-                good_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\deployment-v1.yml"
-                live_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\deployment.yml"
-                shutil.copy(good_file, live_file)
-                print("Copied deployment-good.yml to k8s/deployment.yml")
-                run(r'git add .')
-                run(r'git commit -m "brain - auto rollback copy good file over bad"')
-                run(r'git push origin main')
-                print("Rollback pushed! ArgoCD will sync in 30 sec.")
+                live_file = r"C:\Users\Suman Sahu\argocd-Project\guardin\demo-app\k8s\rollout.yml"
+                with open(live_file, "r") as f:
+                  content = f.read()
+                content = content.replace("demo-app:v2", "demo-app:v1")
+                with open(live_file, "w") as f:
+                  f.write(content)
+                print("Fixed rollout.yml - Changed v2 -> v1")
+                run(r"git add demo-app/k8s/rollout.yml")
+                run(r"git commit -m 'brain - auto rollback rollout v2 to v1'")
+                run(r"git push origin main")                
                 print("Rollback pushed! ArgoCD will sync in 30 sec.")
                 with open("brain/history.log", "a") as f:
                   f.write(f"Rollback Done - BAD v2 -> GOOD v1 - {time.ctime()}\n")
