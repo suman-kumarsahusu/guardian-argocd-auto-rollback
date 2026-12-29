@@ -4,6 +4,10 @@ metadata:
   name: demo-app
   labels:
     app: demo-app
+  annotations:
+   prometheus.io/scrape: "true"
+   prometheus.io/port: "5000"
+   prometheus.io/path: "/metrics"  
 spec:
   replicas: 3
   strategy:
