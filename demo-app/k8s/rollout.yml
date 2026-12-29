@@ -25,5 +25,6 @@ spec:
       containers:
       - name: demo-app
         image: sumansahudockerhub/demo-app:v2
+        imagePullPolicy: Always
         ports:
         - containerPort: 5000
